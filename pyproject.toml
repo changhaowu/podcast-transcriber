@@ -1,0 +1,50 @@
+[project]
+name = "podcast-transcript-export"
+version = "0.1.0"
+description = "播客RSS到文字转录工具 - 支持说话人区分"
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+    # PyTorch 2.5.1 (不要用 2.6!)
+    "torch==2.5.1",
+    "torchaudio==2.5.1",
+    # CUDA 库
+    "nvidia-cudnn-cu12>=9.0.0",
+    "nvidia-cublas-cu12>=12.0.0",
+    # WhisperX 及其依赖
+    "whisperx>=3.1.0",
+    "faster-whisper>=1.0.0",
+    "ctranslate2>=4.5.0",
+    "pyannote-audio>=3.1.0",
+    # RSS/HTTP
+    "feedparser>=6.0.0",
+    "httpx>=0.25.0",
+    # CLI
+    "tqdm>=4.65.0",
+    "typer>=0.9.0",
+    "rich>=13.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "ruff>=0.1.0",
+]
+
+[project.scripts]
+podcast-transcript = "main:app"
+
+[tool.uv]
+# PyTorch需要从特定索引安装
+extra-index-url = ["https://download.pytorch.org/whl/cu121"]
+
+[tool.uv.sources]
+# whisperx从GitHub安装（PyPI版本可能落后）
+whisperx = { git = "https://github.com/m-bain/whisperX.git" }
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]

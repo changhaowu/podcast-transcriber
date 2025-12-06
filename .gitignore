@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual Environment
+.venv/
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Project specific
+output/
+*.m4a
+*.mp3
+*.wav
+*.flac
+
+# Logs
+*.log
+
+# Environment variables
+.env
+.env.local
+
+# Model cache (optional - uncomment if you want to exclude model cache)
+# ~/.cache/huggingface/
+# ~/.cache/whisper/
+
+# Python version
+.python-version
+
+# Temporary files
+*.tmp
+*.bak
+
+# Git initialization files (local only, not for GitHub)
+PUBLISH_GUIDE.md
+init_git.sh
